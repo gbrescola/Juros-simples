@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juros simples</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="geral">
+        <div>
+            <h1>Juros Simples</h1>
+            <h2>Cálculo de Montante</h2>
+            <p>Capital Inicial: <input type="number" id="cap"></p>
+            <p>Taxa de Juros (% mensal): <input type="number" id="taxa"></p>
+            <p>Prazo (meses): <input type="number" id="temp"></p>
+            <p><input type="button" id="calc" value="Calcular" onclick="calc()"></p>
+        </div>
+        <div id="res"></div>
+
+        <div>
+            <h2>Procurar valor Mensal</h2>
+        </div>
+        <div>
+            <p>Digite qual Mês deseja procurar:</p>
+            <p><input type="number" id="nm"> <input type="button" onclick="meses()" value="Procurar" id="btnMes"></p>
+        </div>
+        <div id="resMes"></div>
+    </div>
+
+    <script>
+        let res = document.getElementById("res");
+        let resMes = document.getElementById("resMes"); // Renamed ID
+        
+        function calc() {
+            let capInput = document.getElementById("cap");
+            let taxaInput = document.getElementById("taxa");
+            let tempInput = document.getElementById("temp");
+            
+            let c = Number(capInput.value);
+            let j = Number(taxaInput.value);
+            let p = Number(tempInput.value);
+            
+            if (isNaN(c) || isNaN(j) || isNaN(p) || c <= 0 || j <= 0 || p <= 0) {
+                res.innerHTML = "Por favor, insira valores numéricos válidos e positivos.";
+                return;
+            }
+
+            let t = j / 100;
+            let m = c * (1 + t * p);
+            res.innerHTML = `O montante final é ${m.toFixed(2)}`;
+        }
+
+        function meses() {
+            let capInput = document.getElementById("cap");
+            let taxaInput = document.getElementById("taxa");
+            let nmInput = document.getElementById("nm");
+
+            let c = Number(capInput.value);
+            let j = Number(taxaInput.value);
+            let nmes = Number(nmInput.value);
+
+            if (isNaN(c) || isNaN(j) || isNaN(nmes) || c <= 0 || j <= 0 || nmes <= 0) {
+                resMes.innerHTML = "Por favor, insira valores numéricos válidos e positivos.";
+                return;
+            }
+            
+            let t = j / 100;
+            let cm = c * (1 + t * nmes);
+            resMes.innerHTML = `O valor do mês ${nmes} é ${cm.toFixed(2)}`;
+        }
+    </script>
+
+    <footer>Gabriel 3ºB <br>
+        @oogbr</footer>
+</body>
+</html>

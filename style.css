@@ -1,0 +1,19 @@
+body{
+    background-color: #6DA2F9;
+    text-align: center;
+    font: normal arial;
+    width: 500px;
+    align-items: center;
+    margin: 0px auto;
+}
+div{
+    background-color: #2F5BFD;
+    color: white;
+    padding: 5px 5px 5px;
+    border-radius: 15px;
+}
+footer{
+        color: white;
+        opacity: 70%;
+        margin-top: 10px;
+}
